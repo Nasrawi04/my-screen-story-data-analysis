@@ -85,5 +85,6 @@ footer{border-top:1px solid var(--line);padding:44px 0 60px;color:var(--soft);fo
   .game{grid-template-columns:1fr;gap:26px}.shot{max-width:190px}.title{grid-template-columns:1fr}.title img{max-width:170px}.bars{grid-template-columns:1fr}
   .finder{flex-wrap:wrap}.search{flex:1 1 100%}.tmdb{align-items:flex-start;flex-direction:column}
 }
+@media(max-width:760px){nav div a:nth-child(n+5){display:none}}
 @media(max-width:560px){nav div a:nth-child(n+3){display:none}nav.top{gap:12px}nav div{gap:16px}nav div a{font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.grow{transform:none}}
