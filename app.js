@@ -1,0 +1,89 @@
+(async () => {
+  const $ = s => document.querySelector(s), el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; };
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, poster = (p, w) => p ? `https://image.tmdb.org/t/p/w${w}/${p}` : '';
+  let S, blur = {}; try { [S, blur] = await Promise.all([fetch('data/site.json').then(r => r.json()), fetch('data/blur.json').then(r => r.json()).catch(() => ({}))]); } catch { $('#lead').textContent = 'My scores couldn\'t load. Refresh the page to try again.'; return; }
+  const T = S.titles, F = S.found, O = F.overall, n1 = v => v.toFixed(1), sign = v => (v < 0 ? '−' : '+') + Math.abs(v).toFixed(1), pct = v => Math.round(v * 100) + '%', byId = new Map(T.map(x => [x.id, x]));
+
+  /* ── the words ── */
+  const re = F.rewatch.find(r => r.animated == null && r.rewatched), once = F.rewatch.find(r => r.animated == null && !r.rewatched), old = F.nostalgia.filter(r => r.animated == null), fav = T.find(x => x.t === 'The Batman'), g0 = F.guilty[0];
+  $('#lead').textContent = `A data project about my own taste. I scored ${O.titles} films and shows, then compared every score with the IMDb crowd. Each poster here is one of them.`;
+  $('#b-scores').textContent = n1(O.my_average); $('#t-scores').textContent = `Each poster is one title, stacked by the score I gave it. ${O.nines} of them got a 9 or more, with the gold edges. Only ${O.under_five} got less than a 5.`;
+  $('#b-crowd').textContent = sign(O.average_gap); $('#t-crowd').textContent = `That's how much more I give than IMDb voters, on average. I scored ${pct(O.share_above)} of these titles higher than they did. Each column is half a point.`;
+  const less = F.loved_less.slice(0, 3), more = [F.loved_more[1], F.loved_more[3], F.loved_more[4]];
+  $('#t-fights').textContent = `The top row beat the crowd's score by 2 points or more. The bottom row lost 3 or more. The Marvels got ${n1(byId.get(502)?.s ?? less[1].my_score)} from me. Differences are rounded to the nearest half.`;
+  $('#t-cartoons').textContent = `What I first saw as a kid beats the crowd by ${n1(old[0].average_gap)}. What I first saw this year, by only ${n1(old[3].average_gap)}. But ${F.nostalgia.find(r => r.animated && r.first_watched === '2008-2014').titles} of those ${old[0].titles} early titles are animated, and animation gets extra from me in every period. The other ${old[0].titles - F.nostalgia.find(r => r.animated && r.first_watched === '2008-2014').titles} score high too, but that's too few to be sure.`;
+  $('#b-again').textContent = fav.w + '×'; $('#h-again').textContent = `I went back for ${fav.t}`;
+  $('#t-again').textContent = `I saw it in 2022, then again on Christmas Day. It's at ${fav.s.toFixed(2)}. The crowd scores my ${re.titles} rewatches the same as everything else, ${n1(re.imdb_average)}. I give them ${n1(re.my_average)}, and ${n1(once.my_average)} to what I've seen once.`;
+  $('#b-fun').textContent = pct(O.share_enjoyed_more); $('#t-fun').textContent = `For ${O.enjoyed_more} of ${O.titles} titles, my enjoyment score is higher than my average for story, writing, acting and the rest. They sit above the line. The gold one is ${g0.title}: ${n1(g0.enjoyment)} for enjoyment, ${n1(g0.craft)} for the rest.`;
+  T.slice(0, 10).forEach(x => { const li = el('li'); li.append(el('span', '', x.t), el('b', '', x.s.toFixed(2))); $('#t-top').append(li); });
+
+  /* cartoons against everything else, by when I first saw them */
+  const svg = (w, h, inner) => `<svg viewBox="0 0 ${w} ${h}" role="img">${inner}</svg>`;
+  { const P = ['2008-2014', '2015-2019', '2020-2025', '2026'], get = (p, a) => F.nostalgia.find(r => r.first_watched === p && r.animated === a), x = i => 44 + i * 96, y = v => 150 - v * 105, line = (a, c) => `<path d="${P.map((p, i) => (i ? 'L' : 'M') + x(i) + ' ' + y(get(p, a).average_gap)).join('')}" fill="none" stroke="${c}" stroke-width="3"/>` + P.map((p, i) => `<circle cx="${x(i)}" cy="${y(get(p, a).average_gap)}" r="5" fill="${c}"/>`).join('');
+    $('#c-cartoons').innerHTML = svg(390, 190, `<line x1="20" x2="370" y1="${y(0)}" y2="${y(0)}" stroke="#47614F"/>` + line(false, '#81B290') + line(true, '#E2BE74') + P.map((p, i) => `<text x="${x(i)}" y="176" text-anchor="middle">${p.replace('-', '–')}</text><text class="v" x="${x(i)}" y="${y(get(p, true).average_gap) + (i ? -12 : 22)}" text-anchor="middle">${sign(get(p, true).average_gap)}</text>`).join('') + `<text x="${x(1) + 48}" y="${y(.76) - 34}" text-anchor="middle" style="fill:#E2BE74">Animated</text><text x="${x(2) - 48}" y="${y(.4)}" text-anchor="middle" style="fill:#A6CCB1">Everything else</text>`);
+    $('#c-cartoons svg').setAttribute('aria-label', 'Extra points compared with the crowd, by when I first watched. Animated: ' + P.map(p => `${p} ${sign(get(p, true).average_gap)}`).join(', ') + '. Everything else: ' + P.map(p => `${p} ${sign(get(p, false).average_gap)}`).join(', ')); }
+
+  /* ── the moving posters ── */
+  const labels = $('#labels'), line = $('#line line'), hover = $('#hover'); let marks = [], R = null;
+  const ix = id => T.findIndex(x => x.id === id), special = { more: more.map(x => ix(x.title_id)), less: less.map(x => ix(x.title_id)), drawn: T.map((x, i) => i).filter(i => /Cartoon|Anime/.test(T[i].k)), again: T.map((x, i) => i).filter(i => T[i].w > 1 && T[i].id !== fav.id), guilty: ix(g0.title_id) };
+  const large = [...new Set([...T.slice(0, 10).map(x => x.id), ...more.map(x => x.title_id), ...less.map(x => x.title_id), fav.id])];
+  const relabel = list => { marks = (list || []).map(([text, p, cls]) => { const s = el('span', cls, text); return [s, p]; }); labels.replaceChildren(...marks.map(m => m[0])); };
+  try { R = Reel.make($('#reel'), T, { bigIds: large, star: ix(fav.id), blur, still: calm, onlabel({ project, fade, line: l }) {
+    for (const [s, p] of marks) { const [x, y] = project(p); s.style.opacity = fade; s.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,0)` + (s.className.includes('side') ? ' rotate(-90deg)' : ''); }
+    if (l) { const a = project(l[0]), b = project(l[1]); line.setAttribute('x1', a[0]); line.setAttribute('y1', a[1]); line.setAttribute('x2', b[0]); line.setAttribute('y2', b[1]); } line.style.opacity = l ? fade * .9 : 0;
+  } }); } catch (e) { console.warn(e); }
+  if (R) {
+    const steps = [...document.querySelectorAll('[data-scene]')], stage = $('.stage'); let current = '';
+    const look = () => { const edge = innerHeight * (innerWidth >= 900 ? .62 : .72), s = steps.filter(x => x.getBoundingClientRect().top < edge).pop() || steps[0]; if (s.dataset.scene !== current) { current = s.dataset.scene; relabel(R.set(current, special)); } $('nav.top').classList.toggle('on', scrollY > innerHeight * .9); };
+    R.onhover = x => { hover.classList.toggle('on', !!x); if (x) { hover.replaceChildren(el('b', '', x.t), document.createTextNode(`${x.y} · I gave it ${x.s.toFixed(2)}`)); } };
+    const move = e => { const r = stage.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; R.point([x, y]); hover.style.transform = `translate(${Math.min(r.width - 250, x + 16)}px,${Math.max(8, y - 60)}px)`; };
+    $('.story').addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { if (e.target.closest('.card')) R.point(null); else move(e); } }); $('.story').addEventListener('pointerleave', () => R.point(null));
+    $('.story').addEventListener('click', e => { if (!e.target.closest('.card')) move(e); });
+    let lw = innerWidth, lh = innerHeight; addEventListener('resize', () => { if (innerWidth === lw && Math.abs(innerHeight - lh) < 120 && lw < 900) return; lw = innerWidth; lh = innerHeight; R.size(); relabel(R.labels()); look(); });
+    new IntersectionObserver(([x]) => R.run(x.isIntersecting && !document.hidden)).observe(stage); document.addEventListener('visibilitychange', () => R.run(!document.hidden && stage.getBoundingClientRect().bottom > 0));
+    addEventListener('scroll', look, { passive: true }); look();
+  } else { $('#reel').hidden = true; addEventListener('scroll', () => $('nav.top').classList.toggle('on', scrollY > innerHeight * .9), { passive: true }); }
+
+  /* ── guess my score ── */
+  { const range = $('#g-range'), out = $('#g-out'), mine = $('#g-mine'), go = $('#g-go'), say = $('#g-say'), ROUNDS = 5; let deck, r, off, state;
+    $('#t-guess').textContent = 'Five titles, from ones I loved to ones I really didn\'t. See if you know my taste better than the IMDb crowd does.';
+    const at = v => (v - 1) / 9 * 100, thumb = v => `calc(${at(v)}% + ${(.5 - at(v) / 100) * 30}px)`, show = () => { out.textContent = n1(+range.value); range.style.setProperty('--at', at(range.value) + '%'); };
+    const rounds = () => $('#g-rounds').replaceChildren(...Array.from({ length: ROUNDS }, (_, i) => { const li = el('li', i === r && state !== 'end' ? 'on' : ''); if (off[i] != null) li.append(el('b', '', n1(off[i])), document.createTextNode('off')); else li.append(el('b', '', String(i + 1))); return li; }));
+    function ask() { const x = deck[r]; state = 'ask'; $('#g-count').textContent = `Title ${r + 1} of ${ROUNDS}`; $('#g-title').textContent = x.t; $('#g-img').src = poster(x.p, 342); $('#g-img').alt = `Poster of ${x.t}`; if (!calm) $('#g-img').animate([{ transform: 'rotateY(-80deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 600, easing: 'cubic-bezier(.2,.9,.25,1)' }); range.disabled = false; range.value = 7; mine.hidden = true; say.textContent = `${x.k}, ${x.y}.`; go.textContent = 'Show my score'; show(); rounds(); }
+    function start() { // Tenet, The Lion King in the middle, and three popular films: one very low, two medium
+      const pick = (lo, hi) => { const a = T.filter(x => x.q && x.s >= lo && x.s < hi); return a[Math.floor(Math.random() * a.length)]; }, one = t => T.find(x => x.t === t);
+      const [a, b, c] = [pick(0, 4.8), pick(6, 6.9), pick(7, 7.9)].map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]); deck = [one('Tenet'), a, one('The Lion King'), b, c]; r = 0; off = []; ask(); }
+    go.onclick = () => {
+      if (state === 'ask') { const x = deck[r], d = Math.abs(+range.value - x.s); off.push(d); state = 'told'; range.disabled = true; mine.hidden = false; mine.style.left = thumb(+range.value); mine.getBoundingClientRect(); mine.style.left = thumb(x.s); mine.firstChild.textContent = x.s.toFixed(2);
+        say.textContent = (d < .25 ? 'Spot on. ' : d < .75 ? 'Close. ' : '') + `I gave it ${x.s.toFixed(2)}, so you were ${n1(d)} off.` + (x.e - x.s > 1.5 ? ` I enjoyed it more than that, though: ${n1(x.e)}.` : ''); go.textContent = r + 1 < ROUNDS ? 'Next title' : 'See how you did'; rounds(); }
+      else if (state === 'told' && ++r < ROUNDS) ask();
+      else if (state === 'told') { state = 'end'; const m = off.reduce((a, b) => a + b, 0) / ROUNDS; $('#g-count').textContent = 'Your result'; $('#g-title').textContent = `${n1(m)} off on average`; mine.hidden = true; const crowd = deck.reduce((q, x) => q + Math.abs(x.g), 0) / ROUNDS; say.textContent = m < crowd ? `You know my taste better than the IMDb crowd, who are about ${n1(crowd)} off on these five.` : `The IMDb crowd is closer, about ${n1(crowd)} off on these five. Have another go.`; go.textContent = 'Play again'; rounds(); }
+      else start();
+    }; range.oninput = show; start(); }
+
+  /* ── look up a title ── */
+  { const input = $('#find'), list = $('#found'), box = $('#title'), plain = s => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); let hits = [], on = -1;
+    const mean = {}; T.forEach(x => x.r.forEach(([c, v]) => (mean[c] ||= []).push(v))); for (const c in mean) mean[c] = mean[c].reduce((a, b) => a + b, 0) / mean[c].length; const fun = Object.keys(S.categories).find(c => S.categories[c] === 'Overall Enjoyment');
+    function show(x) { input.value = x.t; shut(); const im = el('img'); im.alt = `Poster of ${x.t}`; im.crossOrigin = 'anonymous'; if (x.p) im.src = poster(x.p, 342); const d = el('div'), row = el('div', 'row1'), bars = el('div', 'bars'); row.append(el('div', 'score', x.s.toFixed(2)), el('p', 'body', x.g == null ? 'Too few IMDb votes to compare.' : x.g === 0 ? 'About the same as the IMDb crowd.' : `About ${Math.abs(x.g).toFixed(1)} points ${x.g > 0 ? 'above' : 'below'} the IMDb crowd.`));
+      x.r.slice().sort((a, b) => (b[0] == fun) - (a[0] == fun) || b[1] - a[1]).forEach(([c, v]) => { const b = el('div', 'bar' + (c == fun ? ' fun' : '')), s = el('span'), i = el('i'); s.append(document.createTextNode(S.categories[c]), el('b', '', String(v))); i.style.setProperty('--v', 0); i.style.setProperty('--m', mean[c] * 10); b.append(s, i); bars.append(b); requestAnimationFrame(() => requestAnimationFrame(() => i.style.setProperty('--v', v * 10))); });
+      d.append(el('h3', '', x.t), el('p', 'meta', `${x.k}, ${x.y}. Ranked ${T.findIndex(z => z.s === x.s) + 1} of ${T.length}.${x.w > 1 ? ` Watched ${x.w} times.` : ''}`), row, bars); box.replaceChildren(im, d); }
+    const shut = () => { list.hidden = true; input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); on = -1; };
+    const mark = i => { on = i; [...list.children].forEach((li, k) => { li.setAttribute('aria-selected', k === i); if (k === i) { li.scrollIntoView({ block: 'nearest' }); input.setAttribute('aria-activedescendant', li.id); } }); };
+    function search() { const q = plain(input.value); hits = T.filter(x => plain(x.t).includes(q)).sort((a, b) => plain(b.t).startsWith(q) - plain(a.t).startsWith(q)).slice(0, 40); list.replaceChildren(...hits.map((x, i) => { const li = el('li'); li.id = 'hit' + i; li.setAttribute('role', 'option'); li.append(el('span', '', x.t), el('small', '', String(x.y)), el('b', '', x.s.toFixed(1))); li.onpointerdown = e => e.preventDefault(); li.onclick = () => show(x); return li; })); if (!hits.length) list.append(el('li', 'none', 'I haven\'t scored that one.')); list.hidden = false; input.setAttribute('aria-expanded', 'true'); if (hits.length) mark(0); }
+    input.oninput = search; input.onfocus = () => { input.select(); }; input.onclick = () => { if (list.hidden) { const v = input.value; input.value = ''; search(); input.value = v; input.select(); } }; input.onblur = shut;
+    input.onkeydown = e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (list.hidden) return search(); if (hits.length) mark((on + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length); } else if (e.key === 'Enter' && !list.hidden && hits[on]) show(hits[on]); else if (e.key === 'Escape') shut(); };
+    $('#lucky').onclick = () => show(T[Math.floor(Math.random() * T.length)]); show(T.find(x => x.t === 'Tenet') || T[0]); }
+
+  /* ── genres and categories ── */
+  { const G = F.by_genre, W = 520, RH = 34, H = G.length * RH + 34, x = v => 128 + (v + .45) / 1.45 * 360;
+    $('#c-genres').innerHTML = svg(W, H, [0, .5, 1].map(v => `<line x1="${x(v)}" x2="${x(v)}" y1="0" y2="${H - 30}" stroke="${v ? '#1E3828' : '#778171'}"/><text x="${x(v)}" y="${H - 8}" text-anchor="middle">${v ? sign(v) : 'Same'}</text>`).join('') + G.map((g, i) => { const y = i * RH + 18; return `<text class="v" x="0" y="${y + 5}">${g.genre}</text><g class="grow" style="--i:${i};--o:${x(0)}px"><line x1="${x(g.average_gap - g.gap_95)}" x2="${x(g.average_gap + g.gap_95)}" y1="${y}" y2="${y}" stroke="#5D9971" stroke-width="4" stroke-linecap="round"/><circle cx="${x(g.average_gap)}" cy="${y}" r="7.5" fill="${i ? '#F4EEDC' : '#E2BE74'}"/></g>`; }).join(''));
+    $('#c-genres svg').setAttribute('aria-label', G.map(g => `${g.genre} ${sign(g.average_gap)}`).join(', '));
+    const C = F.categories.filter(c => c.titles > 300), CH = C.length * 40 + 4, bw = v => v * 300; $('#c-moves').innerHTML = svg(W, CH, C.map((c, i) => { const y = i * 40 + 6; return `<text class="v" x="0" y="${y + 17}">${c.category.replace(' & Visuals', '').replace(' / Voice Acting', '')}</text><g class="grow" style="--i:${i};--o:178px"><rect x="178" y="${y}" width="${bw(c.moves_with_enjoyment)}" height="24" rx="4" fill="${i ? '#3C8256' : '#E2BE74'}"/></g><text class="v" x="${186 + bw(c.moves_with_enjoyment)}" y="${y + 17}">${c.moves_with_enjoyment.toFixed(2)}</text>`; }).join('')); $('#c-moves svg').setAttribute('aria-label', C.map(c => `${c.category} ${c.moves_with_enjoyment.toFixed(2)}`).join(', '));
+    const a = G[0], sc = G.at(-1); $('#t-taste').textContent = `${a.genre} beats the crowd's score by ${n1(a.average_gap)}. For ${sc.genre.replace('Sci-Fi', 'sci-fi').toLowerCase()}, horror and fantasy I'm close enough to the crowd that the difference could be chance.`;
+    $('#t-moves').textContent = `${C[0].category.split(' &')[0]} goes with enjoyment the most, but they all move together, so the gaps between them are small. These are the categories most titles have.`;
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .2 }); document.querySelectorAll('figure').forEach(f => io.observe(f)); }
+
+  $('#t-method').textContent = `I exported my own scores from MyScreenFolio on ${new Date(S.made).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}, matched them to IMDb's public dataset, and answered each question in SQL.`;
+  $('#t-match').textContent = `${O.titles - 7} titles matched on name and year, then I checked the running times. I matched the other 7 by hand. I only compare titles with at least 1,000 IMDb votes, which leaves ${O.compared}.`;
+  $('#t-care').textContent = `I joined in June 2026, so I scored older titles from memory and their dates are approximate. I also choose what I watch, so of course I like most of it. Titles I've set to private are left out.`;
+})();
