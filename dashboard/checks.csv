@@ -1,0 +1,53 @@
+﻿check,expected,power_bi,match
+Titles,409.0,409.0,yes
+My average,7.5144,7.5144,yes
+Titles compared,408.0,408.0,yes
+Crowd average,7.1382,7.1382,yes
+Average gap,0.3771,0.3771,yes
+Scored above the crowd,0.7574,0.7574,yes
+Nines,58.0,58.0,yes
+Titles in the 7 band,59.0,59.0,yes
+Titles in the 7.5 band,77.0,77.0,yes
+Titles in the 9 band,44.0,44.0,yes
+Film: titles,274.0,274.0,yes
+Film: average gap,0.296,0.296,yes
+TV show: titles,45.0,45.0,yes
+TV show: average gap,-0.0427,-0.0427,yes
+Cartoon: titles,82.0,82.0,yes
+Cartoon: average gap,0.8211,0.8211,yes
+Anime: titles,8.0,8.0,yes
+Anime: average gap,0.9513,0.9513,yes
+Animation: average gap,0.7443,0.7443,yes
+Horror: average gap,0.1503,0.1503,yes
+Sci-Fi: average gap,0.1154,0.1154,yes
+Comedy: average gap,0.5035,0.5035,yes
+Enjoyment,8.2274,8.2274,yes
+Craft,7.2663,7.2663,yes
+Enjoyed more than craft,0.9071,0.9071,yes
+Pacing & Consistency: average,7.022,7.022,yes
+Pacing & Consistency: moves with enjoyment,0.8261,0.8261,yes
+Writing & Dialogue: average,6.7139,6.7139,yes
+Writing & Dialogue: moves with enjoyment,0.7871,0.7871,yes
+Story & Plot: average,6.7934,6.7934,yes
+Story & Plot: moves with enjoyment,0.7809,0.7809,yes
+First watched 2008-2014: titles,74.0,74.0,yes
+"First watched 2008-2014, animated True: gap",0.8644,0.8644,yes
+"First watched 2008-2014, animated False: gap",0.9125,0.9125,yes
+First watched 2015-2019: titles,127.0,127.0,yes
+"First watched 2015-2019, animated True: gap",0.6563,0.6562,yes
+"First watched 2015-2019, animated False: gap",0.2678,0.2678,yes
+First watched 2020-2025: titles,96.0,96.0,yes
+"First watched 2020-2025, animated True: gap",0.785,0.785,yes
+"First watched 2020-2025, animated False: gap",0.3124,0.3124,yes
+First watched 2026: titles,112.0,112.0,yes
+"First watched 2026, animated True: gap",1.0233,1.0233,yes
+"First watched 2026, animated False: gap",0.0962,0.0962,yes
+Rewatched True: my average,8.1162,8.1162,yes
+Rewatched True: crowd average,7.1125,7.1125,yes
+Rewatched False: my average,7.4492,7.4492,yes
+Rewatched False: crowd average,7.141,7.141,yes
+First watches in 2026,112.0,112.0,yes
+"Running total, September 2026",33.0,33.0,yes
+Titles with a first date,388.0,388.0,yes
+The Batman: my score,9.54,9.54,yes
+"The Batman: gap, nearest half",1.5,1.5,yes

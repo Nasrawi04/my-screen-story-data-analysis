@@ -1,0 +1,834 @@
+{
+ "overall": {
+  "titles": 409,
+  "my_average": 7.5144,
+  "my_median": 7.65,
+  "my_spread": 1.3469,
+  "compared": 408,
+  "my_average_compared": 7.5153,
+  "imdb_average": 7.1382,
+  "imdb_spread": 0.9593,
+  "average_gap": 0.3771,
+  "average_miss": 0.7135,
+  "share_above": 0.7574,
+  "correlation": 0.7845,
+  "enjoyment": 8.2274,
+  "craft": 7.2663,
+  "enjoyed_more": 371,
+  "share_enjoyed_more": 0.9071,
+  "nines": 58,
+  "under_five": 16,
+  "average_gap_95": [
+   0.297,
+   0.454
+  ]
+ },
+ "by_kind": [
+  {
+   "kind": "Film",
+   "titles": 274,
+   "my_average": 7.2893,
+   "average_gap": 0.296,
+   "gap_error": 0.0539
+  },
+  {
+   "kind": "Cartoon",
+   "titles": 82,
+   "my_average": 7.8443,
+   "average_gap": 0.8211,
+   "gap_error": 0.0599
+  },
+  {
+   "kind": "TV show",
+   "titles": 45,
+   "my_average": 8.024,
+   "average_gap": -0.0427,
+   "gap_error": 0.0946
+  },
+  {
+   "kind": "Anime",
+   "titles": 8,
+   "my_average": 8.9763,
+   "average_gap": 0.9512,
+   "gap_error": 0.2224
+  }
+ ],
+ "by_genre": [
+  {
+   "genre": "Animation",
+   "titles": 96,
+   "my_average": 7.8943,
+   "average_gap": 0.7443,
+   "gap_95": 0.1538
+  },
+  {
+   "genre": "Thriller",
+   "titles": 36,
+   "my_average": 7.6419,
+   "average_gap": 0.5281,
+   "gap_95": 0.2197
+  },
+  {
+   "genre": "Mystery",
+   "titles": 37,
+   "my_average": 8.0068,
+   "average_gap": 0.5095,
+   "gap_95": 0.2934
+  },
+  {
+   "genre": "Family",
+   "titles": 27,
+   "my_average": 7.5007,
+   "average_gap": 0.5081,
+   "gap_95": 0.2346
+  },
+  {
+   "genre": "Comedy",
+   "titles": 140,
+   "my_average": 7.3659,
+   "average_gap": 0.5035,
+   "gap_95": 0.1179
+  },
+  {
+   "genre": "Biography",
+   "titles": 17,
+   "my_average": 7.9282,
+   "average_gap": 0.44,
+   "gap_95": 0.3035
+  },
+  {
+   "genre": "Crime",
+   "titles": 78,
+   "my_average": 7.7741,
+   "average_gap": 0.4049,
+   "gap_95": 0.1622
+  },
+  {
+   "genre": "Adventure",
+   "titles": 226,
+   "my_average": 7.3908,
+   "average_gap": 0.3926,
+   "gap_95": 0.1061
+  },
+  {
+   "genre": "Drama",
+   "titles": 115,
+   "my_average": 8.1017,
+   "average_gap": 0.3738,
+   "gap_95": 0.1478
+  },
+  {
+   "genre": "Action",
+   "titles": 211,
+   "my_average": 7.2491,
+   "average_gap": 0.261,
+   "gap_95": 0.1172
+  },
+  {
+   "genre": "Fantasy",
+   "titles": 58,
+   "my_average": 7.3009,
+   "average_gap": 0.1595,
+   "gap_95": 0.1759
+  },
+  {
+   "genre": "Horror",
+   "titles": 32,
+   "my_average": 6.8659,
+   "average_gap": 0.1503,
+   "gap_95": 0.4924
+  },
+  {
+   "genre": "Sci-Fi",
+   "titles": 59,
+   "my_average": 7.1883,
+   "average_gap": 0.1154,
+   "gap_95": 0.2457
+  }
+ ],
+ "by_decade": [
+  {
+   "decade_made": "1930s",
+   "titles": 1,
+   "my_average": 7.55,
+   "average_gap": null
+  },
+  {
+   "decade_made": "1940s",
+   "titles": 1,
+   "my_average": 8.58,
+   "average_gap": null
+  },
+  {
+   "decade_made": "1950s",
+   "titles": 2,
+   "my_average": 8.04,
+   "average_gap": null
+  },
+  {
+   "decade_made": "1960s",
+   "titles": 1,
+   "my_average": 3.79,
+   "average_gap": null
+  },
+  {
+   "decade_made": "1970s",
+   "titles": 1,
+   "my_average": 6.77,
+   "average_gap": null
+  },
+  {
+   "decade_made": "1990s",
+   "titles": 20,
+   "my_average": 8.3615,
+   "average_gap": 0.5065
+  },
+  {
+   "decade_made": "2000s",
+   "titles": 92,
+   "my_average": 7.7245,
+   "average_gap": 0.5745
+  },
+  {
+   "decade_made": "2010s",
+   "titles": 178,
+   "my_average": 7.527,
+   "average_gap": 0.3433
+  },
+  {
+   "decade_made": "2020s",
+   "titles": 113,
+   "my_average": 7.1942,
+   "average_gap": 0.2829
+  }
+ ],
+ "by_length": [
+  {
+   "length_band": "Up to 90 min",
+   "titles": 59,
+   "my_average": 7.1927,
+   "average_gap": 0.5452
+  },
+  {
+   "length_band": "91-120 min",
+   "titles": 161,
+   "my_average": 7.2309,
+   "average_gap": 0.4191
+  },
+  {
+   "length_band": "121-150 min",
+   "titles": 108,
+   "my_average": 7.6011,
+   "average_gap": 0.3437
+  },
+  {
+   "length_band": "Over 150 min",
+   "titles": 31,
+   "my_average": 8.3568,
+   "average_gap": 0.56
+  }
+ ],
+ "rewatch": [
+  {
+   "animated": null,
+   "rewatched": false,
+   "titles": 369,
+   "my_average": 7.4492,
+   "imdb_average": 7.141,
+   "average_gap": 0.3089
+  },
+  {
+   "animated": null,
+   "rewatched": true,
+   "titles": 40,
+   "my_average": 8.1163,
+   "imdb_average": 7.1125,
+   "average_gap": 1.0037
+  },
+  {
+   "animated": false,
+   "rewatched": false,
+   "titles": 303,
+   "my_average": 7.3637,
+   "imdb_average": 7.149,
+   "average_gap": 0.2154
+  },
+  {
+   "animated": false,
+   "rewatched": true,
+   "titles": 16,
+   "my_average": 7.9469,
+   "imdb_average": 7.0812,
+   "average_gap": 0.8656
+  },
+  {
+   "animated": true,
+   "rewatched": false,
+   "titles": 66,
+   "my_average": 7.8415,
+   "imdb_average": 7.1045,
+   "average_gap": 0.737
+  },
+  {
+   "animated": true,
+   "rewatched": true,
+   "titles": 24,
+   "my_average": 8.2292,
+   "imdb_average": 7.1333,
+   "average_gap": 1.0958
+  }
+ ],
+ "nostalgia": [
+  {
+   "first_watched": "2008-2014",
+   "animated": null,
+   "titles": 74,
+   "average_gap": 0.8722,
+   "gap_95": 0.1219
+  },
+  {
+   "first_watched": "2008-2014",
+   "animated": false,
+   "titles": 12,
+   "average_gap": 0.9125,
+   "gap_95": 0.2856
+  },
+  {
+   "first_watched": "2008-2014",
+   "animated": true,
+   "titles": 62,
+   "average_gap": 0.8644,
+   "gap_95": 0.1355
+  },
+  {
+   "first_watched": "2015-2019",
+   "animated": null,
+   "titles": 127,
+   "average_gap": 0.3168,
+   "gap_95": 0.0978
+  },
+  {
+   "first_watched": "2015-2019",
+   "animated": false,
+   "titles": 111,
+   "average_gap": 0.2678,
+   "gap_95": 0.1021
+  },
+  {
+   "first_watched": "2015-2019",
+   "animated": true,
+   "titles": 16,
+   "average_gap": 0.6563,
+   "gap_95": 0.2712
+  },
+  {
+   "first_watched": "2020-2025",
+   "animated": null,
+   "titles": 96,
+   "average_gap": 0.342,
+   "gap_95": 0.1416
+  },
+  {
+   "first_watched": "2020-2025",
+   "animated": false,
+   "titles": 90,
+   "average_gap": 0.3124,
+   "gap_95": 0.1481
+  },
+  {
+   "first_watched": "2020-2025",
+   "animated": true,
+   "titles": 6,
+   "average_gap": 0.785,
+   "gap_95": 0.2868
+  },
+  {
+   "first_watched": "2026",
+   "animated": null,
+   "titles": 112,
+   "average_gap": 0.1463,
+   "gap_95": 0.2212
+  },
+  {
+   "first_watched": "2026",
+   "animated": false,
+   "titles": 106,
+   "average_gap": 0.0962,
+   "gap_95": 0.2282
+  },
+  {
+   "first_watched": "2026",
+   "animated": true,
+   "titles": 6,
+   "average_gap": 1.0233,
+   "gap_95": 0.5774
+  }
+ ],
+ "most_rewatched": [
+  {
+   "title_id": 709,
+   "title": "Coraline",
+   "times_watched": 4,
+   "my_score": 8.94,
+   "enjoyment": 9.5
+  },
+  {
+   "title_id": 700,
+   "title": "Rango",
+   "times_watched": 4,
+   "my_score": 8.87,
+   "enjoyment": 9.0
+  },
+  {
+   "title_id": 678,
+   "title": "Brother Bear",
+   "times_watched": 4,
+   "my_score": 8.31,
+   "enjoyment": 9.5
+  },
+  {
+   "title_id": 679,
+   "title": "Ratatouille",
+   "times_watched": 3,
+   "my_score": 9.41,
+   "enjoyment": 10.0
+  },
+  {
+   "title_id": 617,
+   "title": "Game of Thrones",
+   "times_watched": 3,
+   "my_score": 9.08,
+   "enjoyment": 10.0
+  },
+  {
+   "title_id": 596,
+   "title": "Ponyo",
+   "times_watched": 3,
+   "my_score": 8.48,
+   "enjoyment": 9.0
+  },
+  {
+   "title_id": 511,
+   "title": "Ice Age",
+   "times_watched": 3,
+   "my_score": 8.16,
+   "enjoyment": 9.0
+  },
+  {
+   "title_id": 327,
+   "title": "A Monster in Paris",
+   "times_watched": 3,
+   "my_score": 8.12,
+   "enjoyment": 9.0
+  },
+  {
+   "title_id": 70,
+   "title": "Surf's Up",
+   "times_watched": 3,
+   "my_score": 8.06,
+   "enjoyment": 9.0
+  },
+  {
+   "title_id": 317,
+   "title": "The Karate Kid",
+   "times_watched": 3,
+   "my_score": 7.75,
+   "enjoyment": 8.5
+  },
+  {
+   "title_id": 171,
+   "title": "Horton Hears a Who!",
+   "times_watched": 3,
+   "my_score": 7.61,
+   "enjoyment": 8.0
+  },
+  {
+   "title_id": 740,
+   "title": "Night at the Museum",
+   "times_watched": 3,
+   "my_score": 7.34,
+   "enjoyment": 8.0
+  },
+  {
+   "title_id": 207,
+   "title": "Garfield",
+   "times_watched": 3,
+   "my_score": 6.31,
+   "enjoyment": 8.0
+  },
+  {
+   "title_id": 585,
+   "title": "Garfield: A Tail of Two Kitties",
+   "times_watched": 3,
+   "my_score": 6.04,
+   "enjoyment": 8.0
+  }
+ ],
+ "loved_more": [
+  {
+   "title_id": 677,
+   "title": "Verity",
+   "year_made": 2026,
+   "my_score": 8.71,
+   "about": 2.5
+  },
+  {
+   "title_id": 84,
+   "title": "Chicken Little",
+   "year_made": 2005,
+   "my_score": 8.23,
+   "about": 2.5
+  },
+  {
+   "title_id": 28,
+   "title": "Other Mommy",
+   "year_made": 2026,
+   "my_score": 7.78,
+   "about": 2.5
+  },
+  {
+   "title_id": 756,
+   "title": "Kung Fu Panda 2",
+   "year_made": 2011,
+   "my_score": 9.48,
+   "about": 2.0
+  },
+  {
+   "title_id": 755,
+   "title": "Dune: Part Three",
+   "year_made": 2026,
+   "my_score": 9.72,
+   "about": 2.0
+  },
+  {
+   "title_id": 520,
+   "title": "Kung Fu Panda 3",
+   "year_made": 2016,
+   "my_score": 8.96,
+   "about": 2.0
+  }
+ ],
+ "loved_less": [
+  {
+   "title_id": 605,
+   "title": "Saw: Rebirth",
+   "year_made": 2005,
+   "my_score": 1.49,
+   "about": -4.5
+  },
+  {
+   "title_id": 502,
+   "title": "The Marvels",
+   "year_made": 2023,
+   "my_score": 1.83,
+   "about": -3.5
+  },
+  {
+   "title_id": 463,
+   "title": "Ant-Man and the Wasp: Quantumania",
+   "year_made": 2023,
+   "my_score": 2.54,
+   "about": -3.5
+  },
+  {
+   "title_id": 24,
+   "title": "The Big Shave",
+   "year_made": 1967,
+   "my_score": 3.79,
+   "about": -3.0
+  },
+  {
+   "title_id": 13,
+   "title": "Doodlebug",
+   "year_made": 1997,
+   "my_score": 4.03,
+   "about": -3.0
+  },
+  {
+   "title_id": 179,
+   "title": "Morbius",
+   "year_made": 2022,
+   "my_score": 2.38,
+   "about": -2.5
+  }
+ ],
+ "guilty": [
+  {
+   "title_id": 532,
+   "title": "Superhero Movie",
+   "enjoyment": 9.0,
+   "craft": 4.8125,
+   "enjoyment_minus_craft": 4.1875
+  },
+  {
+   "title_id": 706,
+   "title": "Baywatch",
+   "enjoyment": 9.0,
+   "craft": 5.5625,
+   "enjoyment_minus_craft": 3.4375
+  },
+  {
+   "title_id": 83,
+   "title": "Laid in America",
+   "enjoyment": 7.0,
+   "craft": 3.625,
+   "enjoyment_minus_craft": 3.375
+  },
+  {
+   "title_id": 364,
+   "title": "Spiral: From the Book of Saw",
+   "enjoyment": 9.0,
+   "craft": 5.9375,
+   "enjoyment_minus_craft": 3.0625
+  },
+  {
+   "title_id": 669,
+   "title": "Rush Hour 3",
+   "enjoyment": 9.5,
+   "craft": 6.5,
+   "enjoyment_minus_craft": 3.0
+  },
+  {
+   "title_id": 451,
+   "title": "Suicide Squad",
+   "enjoyment": 8.0,
+   "craft": 5.125,
+   "enjoyment_minus_craft": 2.875
+  }
+ ],
+ "categories": [
+  {
+   "category": "Humour & Comedy",
+   "titles": 60,
+   "average": 7.85,
+   "moves_with_enjoyment": 0.8557
+  },
+  {
+   "category": "Suspense & Tension",
+   "titles": 74,
+   "average": 7.8784,
+   "moves_with_enjoyment": 0.8546
+  },
+  {
+   "category": "Pacing & Consistency",
+   "titles": 409,
+   "average": 7.022,
+   "moves_with_enjoyment": 0.8261
+  },
+  {
+   "category": "Plot Twist Execution",
+   "titles": 85,
+   "average": 8.0,
+   "moves_with_enjoyment": 0.8154
+  },
+  {
+   "category": "Writing & Dialogue",
+   "titles": 409,
+   "average": 6.7139,
+   "moves_with_enjoyment": 0.7871
+  },
+  {
+   "category": "Character Development",
+   "titles": 409,
+   "average": 7.1198,
+   "moves_with_enjoyment": 0.7848
+  },
+  {
+   "category": "Story & Plot",
+   "titles": 409,
+   "average": 6.7934,
+   "moves_with_enjoyment": 0.7809
+  },
+  {
+   "category": "Ending & Payoff",
+   "titles": 409,
+   "average": 7.0685,
+   "moves_with_enjoyment": 0.7622
+  },
+  {
+   "category": "World Building",
+   "titles": 409,
+   "average": 7.522,
+   "moves_with_enjoyment": 0.7531
+  },
+  {
+   "category": "Acting / Voice Acting",
+   "titles": 409,
+   "average": 7.802,
+   "moves_with_enjoyment": 0.752
+  },
+  {
+   "category": "Action & Spectacle",
+   "titles": 88,
+   "average": 7.7443,
+   "moves_with_enjoyment": 0.7339
+  },
+  {
+   "category": "Emotional Impact",
+   "titles": 149,
+   "average": 8.4396,
+   "moves_with_enjoyment": 0.7304
+  },
+  {
+   "category": "Cinematography & Visuals",
+   "titles": 319,
+   "average": 7.6771,
+   "moves_with_enjoyment": 0.7181
+  },
+  {
+   "category": "Character Designs",
+   "titles": 92,
+   "average": 8.2935,
+   "moves_with_enjoyment": 0.7077
+  },
+  {
+   "category": "Music & Soundtrack",
+   "titles": 163,
+   "average": 8.5798,
+   "moves_with_enjoyment": 0.6788
+  },
+  {
+   "category": "CGI & Visual Effects",
+   "titles": 91,
+   "average": 7.2143,
+   "moves_with_enjoyment": 0.6227
+  },
+  {
+   "category": "Animation Quality",
+   "titles": 99,
+   "average": 8.2576,
+   "moves_with_enjoyment": 0.553
+  },
+  {
+   "category": "Art & Visuals",
+   "titles": 90,
+   "average": 8.4833,
+   "moves_with_enjoyment": 0.5471
+  }
+ ],
+ "by_year_watched": [
+  {
+   "year": 2008,
+   "titles": 3,
+   "so_far": 3.0,
+   "change": null
+  },
+  {
+   "year": 2009,
+   "titles": 9,
+   "so_far": 12.0,
+   "change": 6
+  },
+  {
+   "year": 2010,
+   "titles": 13,
+   "so_far": 25.0,
+   "change": 4
+  },
+  {
+   "year": 2011,
+   "titles": 10,
+   "so_far": 35.0,
+   "change": -3
+  },
+  {
+   "year": 2012,
+   "titles": 13,
+   "so_far": 48.0,
+   "change": 3
+  },
+  {
+   "year": 2013,
+   "titles": 3,
+   "so_far": 51.0,
+   "change": -10
+  },
+  {
+   "year": 2014,
+   "titles": 7,
+   "so_far": 58.0,
+   "change": 4
+  },
+  {
+   "year": 2015,
+   "titles": 10,
+   "so_far": 68.0,
+   "change": 3
+  },
+  {
+   "year": 2016,
+   "titles": 15,
+   "so_far": 83.0,
+   "change": 5
+  },
+  {
+   "year": 2017,
+   "titles": 35,
+   "so_far": 118.0,
+   "change": 20
+  },
+  {
+   "year": 2018,
+   "titles": 33,
+   "so_far": 151.0,
+   "change": -2
+  },
+  {
+   "year": 2019,
+   "titles": 30,
+   "so_far": 181.0,
+   "change": -3
+  },
+  {
+   "year": 2020,
+   "titles": 15,
+   "so_far": 196.0,
+   "change": -15
+  },
+  {
+   "year": 2021,
+   "titles": 28,
+   "so_far": 224.0,
+   "change": 13
+  },
+  {
+   "year": 2022,
+   "titles": 26,
+   "so_far": 250.0,
+   "change": -2
+  },
+  {
+   "year": 2023,
+   "titles": 10,
+   "so_far": 260.0,
+   "change": -16
+  },
+  {
+   "year": 2024,
+   "titles": 4,
+   "so_far": 264.0,
+   "change": -6
+  },
+  {
+   "year": 2025,
+   "titles": 12,
+   "so_far": 276.0,
+   "change": 8
+  },
+  {
+   "year": 2026,
+   "titles": 112,
+   "so_far": 388.0,
+   "change": 100
+  }
+ ],
+ "best_run": [
+  {
+   "length": 10,
+   "starts": "2026-09-28",
+   "ends": "2026-10-10",
+   "first": "The Haunting of Hill House",
+   "last": "Tenet"
+  }
+ ]
+}

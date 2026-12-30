@@ -1,0 +1,53 @@
+﻿check,measure,filters,expected
+Titles,Titles,none,409.0
+My average,My average,none,7.5144
+Titles compared,Titles compared,none,408.0
+Crowd average,Crowd average,none,7.1382
+Average gap,Average gap,none,0.3771
+Scored above the crowd,Scored above the crowd,none,0.7574
+Nines,Nines,none,58.0
+Titles in the 7 band,Titles,my_score_band 7,59.0
+Titles in the 7.5 band,Titles,my_score_band 7.5,77.0
+Titles in the 9 band,Titles,my_score_band 9,44.0
+Film: titles,Titles,kind Film,274.0
+Film: average gap,Average gap,kind Film,0.296
+TV show: titles,Titles,kind TV show,45.0
+TV show: average gap,Average gap,kind TV show,-0.0427
+Cartoon: titles,Titles,kind Cartoon,82.0
+Cartoon: average gap,Average gap,kind Cartoon,0.8211
+Anime: titles,Titles,kind Anime,8.0
+Anime: average gap,Average gap,kind Anime,0.9513
+Animation: average gap,Average gap,genre Animation,0.7443
+Horror: average gap,Average gap,genre Horror,0.1503
+Sci-Fi: average gap,Average gap,genre Sci-Fi,0.1154
+Comedy: average gap,Average gap,genre Comedy,0.5035
+Enjoyment,Enjoyment,none,8.2274
+Craft,Craft,none,7.2663
+Enjoyed more than craft,Enjoyed more than craft,none,0.9071
+Pacing & Consistency: average,Category average,category Pacing & Consistency,7.022
+Pacing & Consistency: moves with enjoyment,Moves with enjoyment,category Pacing & Consistency,0.8261
+Writing & Dialogue: average,Category average,category Writing & Dialogue,6.7139
+Writing & Dialogue: moves with enjoyment,Moves with enjoyment,category Writing & Dialogue,0.7871
+Story & Plot: average,Category average,category Story & Plot,6.7934
+Story & Plot: moves with enjoyment,Moves with enjoyment,category Story & Plot,0.7809
+First watched 2008-2014: titles,Titles,first_watched 2008-2014,74.0
+"First watched 2008-2014, animated True: gap",Average gap,"first_watched 2008-2014, animated True",0.8644
+"First watched 2008-2014, animated False: gap",Average gap,"first_watched 2008-2014, animated False",0.9125
+First watched 2015-2019: titles,Titles,first_watched 2015-2019,127.0
+"First watched 2015-2019, animated True: gap",Average gap,"first_watched 2015-2019, animated True",0.6563
+"First watched 2015-2019, animated False: gap",Average gap,"first_watched 2015-2019, animated False",0.2678
+First watched 2020-2025: titles,Titles,first_watched 2020-2025,96.0
+"First watched 2020-2025, animated True: gap",Average gap,"first_watched 2020-2025, animated True",0.785
+"First watched 2020-2025, animated False: gap",Average gap,"first_watched 2020-2025, animated False",0.3124
+First watched 2026: titles,Titles,first_watched 2026,112.0
+"First watched 2026, animated True: gap",Average gap,"first_watched 2026, animated True",1.0233
+"First watched 2026, animated False: gap",Average gap,"first_watched 2026, animated False",0.0962
+Rewatched True: my average,My average,rewatched True,8.1162
+Rewatched True: crowd average,Crowd average,rewatched True,7.1125
+Rewatched False: my average,My average,rewatched False,7.4492
+Rewatched False: crowd average,Crowd average,rewatched False,7.141
+First watches in 2026,First watches,year 2026,112.0
+"Running total, September 2026","First watches, running total","year 2026, month Sep",33.0
+Titles with a first date,First watches,date not blank,388.0
+The Batman: my score,My average,title The Batman,9.54
+"The Batman: gap, nearest half","Gap, nearest half",title The Batman,1.5

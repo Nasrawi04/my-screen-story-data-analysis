@@ -1,0 +1,93 @@
+{
+  "name": "My Taste",
+  "dataColors": [
+    "#5D9971",
+    "#E2BE74",
+    "#8ECBFF",
+    "#E6857E",
+    "#C3CDBF"
+  ],
+  "background": "#0D2215",
+  "foreground": "#F4EEDC",
+  "tableAccent": "#E2BE74",
+  "good": "#E2BE74",
+  "neutral": "#5D9971",
+  "bad": "#E6857E",
+  "maximum": "#E2BE74",
+  "center": "#47614F",
+  "minimum": "#E6857E",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 13,
+      "color": "#F4EEDC"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#C3CDBF"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 28,
+      "color": "#F4EEDC"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#0D2215"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#2C4635"
+              }
+            },
+            "radius": 10
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#03110A"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#03110A"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

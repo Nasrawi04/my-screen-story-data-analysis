@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Screen Story | Data analysis project</title>
+<meta name="description" content="A data project on my own taste: 409 films and shows I've scored, compared with the IMDb crowd.">
+<meta name="theme-color" content="#03110A">
+<link rel="canonical" href="https://nasrawi04.github.io/my-screen-story-data-analysis/">
+<meta property="og:title" content="My Screen Story | Data analysis project">
+<meta property="og:description" content="I scored 409 films and shows, then compared every score with the IMDb crowd. Can you guess mine?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nasrawi04.github.io/my-screen-story-data-analysis/">
+<meta property="og:image" content="https://nasrawi04.github.io/my-screen-story-data-analysis/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="preload" href="fonts/oswald-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="data/blur.json" as="fetch" crossorigin>
+<link rel="preload" href="data/site.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#guess">Skip the story</a>
+<nav class="top" aria-label="Sections">
+  <a class="brand" href="#top"><img src="favicon.svg" alt="" width="26" height="26">My Screen Story</a>
+  <div><a href="#guess">Guess my score</a><a href="#titles">Titles</a><a href="#taste">Taste</a><a href="#dashboard">Dashboard</a><a href="#method">Method</a></div>
+</nav>
+<main id="top">
+  <section class="story" aria-label="What my scores say">
+    <div class="stage"><canvas id="reel" role="img" aria-label="Posters of every title I have scored, flying into place to show each finding. The findings are in the text."></canvas><svg id="line" aria-hidden="true"><line></line></svg><div id="labels" aria-hidden="true"></div><div id="hover" aria-hidden="true"></div></div>
+    <div class="steps">
+      <header class="hero" data-scene="reel"><div class="wrap">
+        <h1>My<br>Screen<br>Story</h1>
+        <p class="lead" id="lead">Loading my scores…</p>
+      </div></header>
+      <article class="step" data-scene="scores"><div class="card"><p class="big" id="b-scores"></p><h2>My average score out of 10</h2><p id="t-scores"></p></div></article>
+      <article class="step" data-scene="crowd"><div class="card"><p class="big" id="b-crowd"></p><h2>I'm kinder than the crowd</h2><p id="t-crowd"></p></div></article>
+      <article class="step" data-scene="fights"><div class="card"><h2>When I disagree, I really disagree</h2><p id="t-fights"></p></div></article>
+      <article class="step" data-scene="cartoons"><div class="card"><h2>It looked like nostalgia. It's mostly cartoons.</h2><p id="t-cartoons"></p><div id="c-cartoons" class="mini"></div></div></article>
+      <article class="step" data-scene="again"><div class="card"><p class="big" id="b-again"></p><h2 id="h-again"></h2><p id="t-again"></p></div></article>
+      <article class="step" data-scene="fun"><div class="card"><p class="big" id="b-fun"></p><h2>I enjoy things more than I admire them</h2><p id="t-fun"></p></div></article>
+      <article class="step" data-scene="top"><div class="card"><h2>The top of the pile</h2><ol id="t-top" class="topten"></ol></div></article>
+    </div>
+  </section>
+
+  <section class="block raised" id="guess"><div class="wrap">
+    <div class="head"><h2>Can you guess my score?</h2><p class="body" id="t-guess"></p></div>
+    <div class="game">
+      <div class="shot"><img id="g-img" crossorigin="anonymous" alt="" width="342" height="513"></div>
+      <div class="play">
+        <p class="count" id="g-count"></p>
+        <h3 id="g-title"></h3>
+        <label for="g-range">Your guess <output id="g-out" for="g-range"></output></label>
+        <div class="track"><input type="range" id="g-range" min="1" max="10" step="0.1"><i id="g-mine" hidden><b></b></i></div>
+        <div class="ends" aria-hidden="true"><span>1</span><span>10</span></div>
+        <p class="say" id="g-say" role="status"></p>
+        <button type="button" class="button" id="g-go">Show my score</button>
+        <ol class="rounds" id="g-rounds" aria-label="Your guesses"></ol>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="block" id="titles"><div class="wrap">
+    <div class="head"><h2>Look up any title</h2><p class="body">Every title gets a score in several categories. The bars are mine for this title, and the small line is my average for that category.</p></div>
+    <div class="finder">
+      <div class="search"><label for="find">Film or show</label><input id="find" type="text" role="combobox" aria-expanded="false" aria-controls="found" aria-autocomplete="list" autocomplete="off" spellcheck="false"><ul id="found" role="listbox" aria-label="Titles" hidden></ul></div>
+      <button type="button" class="button quiet" id="lucky">Pick one for me</button>
+    </div>
+    <div class="title" id="title" aria-live="polite"></div>
+  </div></section>
+
+  <section class="block raised" id="taste"><div class="wrap">
+    <div class="head"><h2 id="h-taste">What gets extra points from me</h2><p class="body" id="t-taste"></p></div>
+    <div class="pair">
+      <figure><figcaption>How far I am from the crowd, by genre <small>The line shows how sure the average is</small></figcaption><div id="c-genres"></div></figure>
+      <figure><figcaption>What goes with enjoying a title <small>1 would mean they always move together</small></figcaption><div id="c-moves"></div><p class="small" id="t-moves"></p></figure>
+    </div>
+  </div></section>
+
+  <section class="block" id="dashboard"><div class="wrap">
+    <div class="head"><h2>The same story in Power BI</h2><p class="body">I also built a dashboard, where you can filter by kind and genre or open any title. I checked 52 of its answers against SQL, and they all match.</p></div>
+    <video class="demo" controls playsinline muted preload="none" poster="dashboard.jpg" width="1600" height="900" src="dashboard.mp4" aria-label="A 41-second tour of the Power BI dashboard, without sound"></video>
+    <p class="small">A 41-second tour, no sound. The <a href="https://github.com/Nasrawi04/my-screen-story-data-analysis/tree/main/dashboard">formulas and pictures of each page</a> are on GitHub.</p>
+  </div></section>
+
+  <section class="block raised" id="method"><div class="wrap">
+    <div class="head"><h2>How I did it</h2><p class="body" id="t-method"></p></div>
+    <div class="cols">
+      <div><h3>The scores</h3><p>My score is mostly the average of categories like story, writing and acting (70%). Enjoyment counts for 20% and extras like music for 10%. MyScreenFolio works it out, not me.</p></div>
+      <div><h3>The matching</h3><p id="t-match"></p></div>
+      <div><h3>What to be careful about</h3><p id="t-care"></p></div>
+    </div>
+  </div></section>
+</main>
+<footer><div class="wrap">
+  <p>Made by <a href="https://mohammad.myscreenfolio.com">Mohammad Rahimi</a>. The code is on <a href="https://github.com/Nasrawi04/my-screen-story-data-analysis">GitHub</a>. My scores come from <a href="https://myscreenfolio.com">MyScreenFolio</a>, which I made with Narimaan.</p>
+  <p>Information courtesy of IMDb (<a href="https://www.imdb.com">https://www.imdb.com</a>). Used with permission. The findings are mine, not IMDb's.</p>
+  <p class="tmdb"><img src="tmdb.svg" alt="TMDB" width="123" height="16" loading="lazy"><span>Posters from TMDB. This website uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB. The posters belong to their studios.</span></p>
+</div></footer>
+<script src="reel.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
