@@ -49,7 +49,7 @@ SELECT title_id, title, year_made, my_score, round(gap * 2) / 2 AS about FROM di
 SELECT title_id, title, year_made, my_score, round(gap * 2) / 2 AS about FROM dim_title JOIN fact_score USING (title_id) ORDER BY gap NULLS LAST LIMIT 6;
 
 -- name: guilty
-SELECT title_id, title, enjoyment, craft, enjoyment_minus_craft FROM dim_title JOIN fact_score USING (title_id) ORDER BY enjoyment_minus_craft DESC LIMIT 6;
+SELECT title_id, title, enjoyment, craft, enjoyment_minus_craft FROM dim_title JOIN fact_score USING (title_id) ORDER BY enjoyment_minus_craft DESC, title LIMIT 6;
 
 -- name: categories
 SELECT category, count(*) AS titles, round(avg(score), 4) AS average, round(corr(score, enjoyment), 4) AS moves_with_enjoyment

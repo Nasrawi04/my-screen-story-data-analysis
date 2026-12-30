@@ -49,7 +49,7 @@
    "kind": "Anime",
    "titles": 8,
    "my_average": 8.9763,
-   "average_gap": 0.9512,
+   "average_gap": 0.9513,
    "gap_error": 0.2224
   }
  ],
@@ -589,10 +589,10 @@
    "enjoyment_minus_craft": 3.0
   },
   {
-   "title_id": 451,
-   "title": "Suicide Squad",
-   "enjoyment": 8.0,
-   "craft": 5.125,
+   "title_id": 12,
+   "title": "12 Rounds 3: Lockdown",
+   "enjoyment": 7.5,
+   "craft": 4.625,
    "enjoyment_minus_craft": 2.875
   }
  ],
